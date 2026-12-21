@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  resource :cart, only: :show
+  resources :cart_items, only: [ :create, :update, :destroy ]
   resources :suppliers
 
   resources :supplies, only: %i[ index show new create ] do

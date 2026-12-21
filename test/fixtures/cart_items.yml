@@ -1,0 +1,9 @@
+one:
+  user: customer
+  product: one
+  quantity: 2
+
+two:
+  user: customer
+  product: two
+  quantity: 1

@@ -31,7 +31,13 @@
   <div class="category-description">
     <%= simple_format(@product.description.presence || "Описание пока не добавлено.") %>
   </div>
-
+    <% if logged_in? && current_user.customer? && @product.active? %>
+    <div class="page-actions">
+      <%= button_to "В корзину", cart_items_path,
+          params: { product_id: @product.id },
+          class: "button button-primary" %>
+    </div>
+  <% end %>
   <% if employee? %>
     <div class="page-actions">
       <%= link_to "Редактировать", edit_product_path(@product),

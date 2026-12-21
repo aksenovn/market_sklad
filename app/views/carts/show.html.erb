@@ -1,0 +1,64 @@
+<% content_for :title, "Корзина — МаркетСклад" %>
+
+<%= link_to "← В каталог", products_path, class: "back-link" %>
+
+<h1 class="page-title">Корзина</h1>
+
+<% if @cart_items.any? %>
+  <% @cart_items.each do |item| %>
+    <article class="content-panel">
+      <h2><%= link_to item.product.name, item.product %></h2>
+      <p>Артикул: <%= item.product.sku %></p>
+
+      <% unless item.product.active? %>
+        <p>Товар находится в архиве.</p>
+      <% end %>
+
+      <p>
+        Цена за единицу:
+        <%= number_to_currency item.product.price,
+            unit: "₽", format: "%n %u",
+            delimiter: " ", separator: ",", precision: 2 %>
+      </p>
+
+      <%= form_with model: item do |form| %>
+        <div class="form-field">
+          <%= form.label :quantity, "Количество",
+              for: "cart_item_#{item.id}_quantity" %>
+          <%= form.number_field :quantity, min: 1, step: 1,
+              id: "cart_item_#{item.id}_quantity" %>
+        </div>
+
+        <%= form.submit "Обновить количество",
+            class: "button button-secondary" %>
+      <% end %>
+
+      <p>
+        Сумма:
+        <strong>
+          <%= number_to_currency item.subtotal,
+              unit: "₽", format: "%n %u",
+              delimiter: " ", separator: ",", precision: 2 %>
+        </strong>
+      </p>
+
+      <%= button_to "Удалить из корзины", cart_item_path(item),
+          method: :delete, class: "button button-danger" %>
+    </article>
+  <% end %>
+
+  <div class="content-panel">
+    <h2>
+      Итого:
+      <%= number_to_currency @total,
+          unit: "₽", format: "%n %u",
+          delimiter: " ", separator: ",", precision: 2 %>
+    </h2>
+  </div>
+<% else %>
+  <div class="content-panel">
+    <p>Корзина пока пуста.</p>
+    <%= link_to "Выбрать товары", products_path,
+        class: "button button-primary" %>
+  </div>
+<% end %>

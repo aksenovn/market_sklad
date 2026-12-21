@@ -1,6 +1,11 @@
 <div class="account-nav">
   <% if logged_in? %>
     <span class="account-name"><%= current_user.name %></span>
+
+    <% if current_user.customer? %>
+      <%= link_to "Корзина", cart_path, class: "nav-link" %>
+    <% end %>
+
     <%= button_to "Выйти", session_path,
         method: :delete, class: "button button-secondary" %>
   <% else %>
