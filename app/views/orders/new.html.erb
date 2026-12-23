@@ -1,0 +1,43 @@
+<% content_for :title, "Оформление заказа — МаркетСклад" %>
+
+<%= link_to "← В корзину", cart_path, class: "back-link" %>
+<h1 class="page-title">Оформление заказа</h1>
+
+<div class="content-panel">
+  <% if @cart_items.any? %>
+    <ul>
+      <% @cart_items.each do |item| %>
+        <li><%= item.product.name %> — <%= item.quantity %> шт.</li>
+      <% end %>
+    </ul>
+
+    <p>
+      Итого:
+      <strong>
+        <%= number_to_currency @total,
+            unit: "₽", format: "%n %u",
+            delimiter: " ", separator: ",", precision: 2 %>
+      </strong>
+    </p>
+
+    <% if @warehouses.any? %>
+      <%= form_with scope: :order, url: orders_path do |form| %>
+        <div class="form-field">
+          <%= form.label :warehouse_id, "Склад получения" %>
+          <%= form.collection_select :warehouse_id, @warehouses, :id, :name,
+              { prompt: "Выберите склад" }, { required: true } %>
+        </div>
+
+        <p>Все товары заказа должны быть доступны на выбранном складе.</p>
+
+        <%= form.submit "Подтвердить заказ",
+            class: "button button-primary" %>
+      <% end %>
+    <% else %>
+      <p>Склады для оформления заказа пока отсутствуют.</p>
+    <% end %>
+  <% else %>
+    <p>Корзина пуста. Добавьте товары перед оформлением заказа.</p>
+    <%= link_to "В каталог", products_path, class: "button button-primary" %>
+  <% end %>
+</div>

@@ -54,6 +54,8 @@
           unit: "₽", format: "%n %u",
           delimiter: " ", separator: ",", precision: 2 %>
     </h2>
+    <%= link_to "Оформить заказ", new_order_path,
+        class: "button button-primary" %>
   </div>
 <% else %>
   <div class="content-panel">

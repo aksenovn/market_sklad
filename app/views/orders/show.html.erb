@@ -1,0 +1,37 @@
+<% content_for :title, "Заказ №#{@order.id} — МаркетСклад" %>
+
+<%= link_to "← В каталог", products_path, class: "back-link" %>
+
+<article class="content-panel">
+  <h1 class="page-title">Заказ №<%= @order.id %></h1>
+
+  <p>
+    Статус:
+    <%= { "placed" => "Оформлен", "completed" => "Выполнен",
+          "cancelled" => "Отменён" }.fetch(@order.status) %>
+  </p>
+  <p>Склад: <%= @order.warehouse.name %></p>
+  <p>Адрес: <%= @order.warehouse.address %></p>
+
+  <ul>
+    <% @order.order_items.each do |item| %>
+      <li>
+        <%= item.product.name %> — <%= item.quantity %> шт. ×
+        <%= number_to_currency item.unit_price,
+            unit: "₽", format: "%n %u",
+            delimiter: " ", separator: ",", precision: 2 %>
+        =
+        <%= number_to_currency item.subtotal,
+            unit: "₽", format: "%n %u",
+            delimiter: " ", separator: ",", precision: 2 %>
+      </li>
+    <% end %>
+  </ul>
+
+  <h2>
+    Итого:
+    <%= number_to_currency @order.total,
+        unit: "₽", format: "%n %u",
+        delimiter: " ", separator: ",", precision: 2 %>
+  </h2>
+</article>

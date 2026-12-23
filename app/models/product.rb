@@ -1,6 +1,7 @@
 class Product < ApplicationRecord
   has_many :stocks, dependent: :restrict_with_error
   has_many :cart_items, dependent: :destroy
+  has_many :order_items, dependent: :restrict_with_error
   belongs_to :category
   belongs_to :brand
 

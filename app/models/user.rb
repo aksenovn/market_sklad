@@ -1,6 +1,7 @@
 class User < ApplicationRecord
   has_secure_password
   has_many :cart_items, dependent: :destroy
+  has_many :orders, dependent: :restrict_with_error
 
   normalizes :name, with: ->(name) { name.strip }
   normalizes :email_address, with: ->(email) { email.strip.downcase }
