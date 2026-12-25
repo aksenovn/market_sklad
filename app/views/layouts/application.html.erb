@@ -43,6 +43,9 @@
     class: "nav-link",
     aria: { current: controller_name == "brands" ? "page" : nil } %>
     <% if employee? %>
+          <%= link_to "Заказы", staff_orders_path,
+          class: "nav-link",
+          aria: { current: controller_path == "staff/orders" ? "page" : nil } %>
   <%= link_to "Склады", warehouses_path,
       class: "nav-link",
       aria: { current: controller_name == "warehouses" ? "page" : nil } %>

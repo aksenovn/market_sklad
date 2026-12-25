@@ -1,0 +1,37 @@
+<% content_for :title, "Заказ №#{@order.id} — МаркетСклад" %>
+
+<%= link_to "← Все заказы", staff_orders_path, class: "back-link" %>
+
+<article class="content-panel">
+  <h1 class="page-title">Заказ №<%= @order.id %></h1>
+  <p>Покупатель: <%= @order.user.name %></p>
+  <p>Склад выдачи: <%= @order.warehouse.name %></p>
+  <p>Статус: <%= @order.status_label %></p>
+
+  <h2>Состав заказа</h2>
+  <ul>
+    <% @order.order_items.includes(:product).each do |item| %>
+      <li><%= item.product.name %> · <%= item.product.sku %> — <%= item.quantity %> шт.</li>
+    <% end %>
+  </ul>
+
+  <p>
+    Итого:
+    <strong>
+      <%= number_to_currency @order.total, unit: "₽", format: "%n %u",
+          delimiter: " ", separator: ",", precision: 2 %>
+    </strong>
+  </p>
+
+  <% if @order.status == "placed" %>
+    <div class="page-actions">
+      <%= button_to "Выдать заказ", complete_staff_order_path(@order),
+          method: :patch, class: "button button-primary",
+          form: { data: { turbo_confirm: "Подтвердить выдачу заказа №#{@order.id}?" } } %>
+
+      <%= button_to "Отменить заказ", cancel_staff_order_path(@order),
+          method: :patch, class: "button button-danger",
+          form: { data: { turbo_confirm: "Отменить заказ №#{@order.id} и снять резерв?" } } %>
+    </div>
+  <% end %>
+</article>

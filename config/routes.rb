@@ -1,6 +1,14 @@
 Rails.application.routes.draw do
   resource :cart, only: :show
   resources :orders, only: [ :new, :create, :show ]
+    namespace :staff do
+    resources :orders, only: [ :index, :show ] do
+      member do
+        patch :complete
+        patch :cancel
+      end
+    end
+  end
   resources :cart_items, only: [ :create, :update, :destroy ]
   resources :suppliers
 

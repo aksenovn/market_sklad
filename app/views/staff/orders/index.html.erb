@@ -1,0 +1,20 @@
+<% content_for :title, "Заказы — МаркетСклад" %>
+
+<h1 class="page-title">Заказы</h1>
+
+<% if @orders.any? %>
+  <div class="feature-grid">
+    <% @orders.each do |order| %>
+      <article class="feature-card">
+        <h2><%= link_to "Заказ №#{order.id}", staff_order_path(order) %></h2>
+        <p>Покупатель: <%= order.user.name %></p>
+        <p>Склад: <%= order.warehouse.name %></p>
+        <p>Статус: <%= order.status_label %></p>
+      </article>
+    <% end %>
+  </div>
+<% else %>
+  <div class="content-panel">
+    <p>Заказов пока нет.</p>
+  </div>
+<% end %>

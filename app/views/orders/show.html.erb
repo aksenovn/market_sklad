@@ -7,8 +7,7 @@
 
   <p>
     Статус:
-    <%= { "placed" => "Оформлен", "completed" => "Выполнен",
-          "cancelled" => "Отменён" }.fetch(@order.status) %>
+        <%= @order.status_label %>
   </p>
   <p>Склад: <%= @order.warehouse.name %></p>
   <p>Адрес: <%= @order.warehouse.address %></p>
