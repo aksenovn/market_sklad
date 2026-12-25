@@ -1,0 +1,52 @@
+name: Merge Dependabot updates
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: dependabot-merge
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Merge tested Dependabot pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          TESTED_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+
+          prs=$(gh pr list \
+            --state open \
+            --base main \
+            --head "$HEAD_BRANCH" \
+            --json number,author,headRefOid,isCrossRepository,isDraft)
+
+          numbers=$(jq -r --arg sha "$TESTED_SHA" '
+            .[]
+            | select(.author.login == "app/dependabot")
+            | select(.headRefOid == $sha)
+            | select(.isCrossRepository == false and .isDraft == false)
+            | .number
+          ' <<< "$prs")
+
+          for number in $numbers; do
+            gh pr merge "$number" \
+              --squash \
+              --match-head-commit "$TESTED_SHA"
+          done
