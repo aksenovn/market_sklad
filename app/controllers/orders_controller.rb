@@ -1,5 +1,9 @@
 class OrdersController < ApplicationController
   before_action :require_customer
+  def index
+    @orders = current_user.orders.includes(:warehouse, :order_items)
+                          .order(created_at: :desc, id: :desc)
+  end
 
   def new
     load_checkout

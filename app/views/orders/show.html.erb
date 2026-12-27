@@ -1,6 +1,6 @@
 <% content_for :title, "Заказ №#{@order.id} — МаркетСклад" %>
 
-<%= link_to "← В каталог", products_path, class: "back-link" %>
+<%= link_to "← Мои заказы", orders_path, class: "back-link" %>
 
 <article class="content-panel">
   <h1 class="page-title">Заказ №<%= @order.id %></h1>
