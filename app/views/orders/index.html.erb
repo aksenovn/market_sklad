@@ -1,0 +1,26 @@
+<% content_for :title, "Мои заказы — МаркетСклад" %>
+
+<h1 class="page-title">Мои заказы</h1>
+
+<% if @orders.any? %>
+  <div class="feature-grid">
+    <% @orders.each do |order| %>
+      <article class="feature-card">
+        <h2><%= link_to "Заказ №#{order.id}", order_path(order) %></h2>
+        <p>Дата оформления: <%= order.created_at.strftime("%d.%m.%Y") %></p>
+        <p>Статус: <%= order.status_label %></p>
+        <p>Склад выдачи: <%= order.warehouse.name %></p>
+        <p>
+          Итого:
+          <%= number_to_currency order.total, unit: "₽", format: "%n %u",
+              delimiter: " ", separator: ",", precision: 2 %>
+        </p>
+      </article>
+    <% end %>
+  </div>
+<% else %>
+  <div class="content-panel">
+    <p>У вас пока нет заказов.</p>
+    <%= link_to "Перейти в каталог", products_path, class: "button button-primary" %>
+  </div>
+<% end %>

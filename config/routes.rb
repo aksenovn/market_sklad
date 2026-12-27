@@ -1,6 +1,6 @@
 Rails.application.routes.draw do
   resource :cart, only: :show
-  resources :orders, only: [ :new, :create, :show ]
+  resources :orders, only: [ :index, :new, :create, :show ]
     namespace :staff do
     resources :orders, only: [ :index, :show ] do
       member do
